@@ -91,12 +91,12 @@
         
         <div class="input-group">
             <label>账号</label>
-            <input type="text" id="username" placeholder="请输入4-10位字母、数字、下划线" />
+            <input type="text" id="username" placeholder="请输入2-20位字母、数字、下划线" />
         </div>
         
         <div class="input-group">
             <label>密码</label>
-            <input type="password" id="password" placeholder="请输入4-10位密码" />
+            <input type="password" id="password" placeholder="请输入2-20位密码" />
         </div>
 
         <button onclick="doRegister()">立即注册</button>
@@ -125,12 +125,12 @@
                 msg.className = "";
                 return;
             }
-            if (user.length < 4 || user.length > 10) {
+            if (user.length < 2 || user.length > 20) {
                 msg.innerText = "账号长度必须4~10位！";
                 msg.className = "";
                 return;
             }
-            if (pass.length < 4 || pass.length > 10) {
+            if (pass.length < 2 || pass.length > 20) {
                 msg.innerText = "密码长度必须4~10位！";
                 msg.className = "";
                 return;
