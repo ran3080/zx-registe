@@ -2,171 +2,187 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>诛仙 - 账号注册</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>诛仙 - 账号中心</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #121212;
-            background-image: url('https://你的COS地址/background.jpg'); /* 换成你登录器背景图 */
-            background-size: cover;
-            background-position: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
             font-family: "Microsoft YaHei", sans-serif;
             color: #fff;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
+            padding-top: 50px;
         }
-        .register-box {
-            background: rgba(20, 20, 20, 0.85);
+        .box {
+            background: rgba(30, 30, 30, 0.9);
             border: 2px solid #c9a86a;
             border-radius: 10px;
-            padding: 40px;
-            width: 350px;
-            text-align: center;
+            width: 90%;
+            max-width: 380px;
             box-shadow: 0 0 20px rgba(201, 168, 106, 0.3);
+            overflow: hidden;
         }
-        h2 {
-            color: #c9a86a;
-            margin-bottom: 30px;
-            font-size: 28px;
-            letter-spacing: 2px;
+        /* 标签页切换 */
+        .tabs { display: flex; border-bottom: 2px solid #c9a86a; }
+        .tab {
+            flex: 1; text-align: center; padding: 15px 0;
+            cursor: pointer; font-size: 16px; font-weight: bold;
+            color: #888; transition: 0.3s; background: #222;
         }
-        .input-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        .input-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #bbb;
-        }
+        .tab.active { color: #c9a86a; background: transparent; }
+        
+        /* 表单内容 */
+        .content { padding: 25px 20px; display: none; }
+        .content.active { display: block; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 13px; color: #bbb; margin-bottom: 5px; }
         input {
-            width: 100%;
-            padding: 10px;
-            box-sizing: border-box;
-            background: #333;
-            border: 1px solid #555;
-            color: #fff;
-            border-radius: 5px;
-            outline: none;
+            width: 100%; padding: 12px; background: #111;
+            border: 1px solid #555; color: #fff; border-radius: 5px;
+            font-size: 16px; outline: none; transition: 0.3s;
         }
-        input:focus {
-            border-color: #c9a86a;
-        }
+        input:focus { border-color: #c9a86a; }
+        
         button {
-            width: 100%;
-            padding: 12px;
+            width: 100%; padding: 12px; margin-top: 10px;
             background: linear-gradient(to bottom, #d4b675, #a68a4d);
-            border: none;
-            border-radius: 5px;
-            color: #222;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
+            border: none; border-radius: 5px; color: #222;
+            font-size: 16px; font-weight: bold; cursor: pointer;
         }
-        button:hover {
-            background: linear-gradient(to bottom, #e5c88a, #b89a5a);
-            box-shadow: 0 0 10px rgba(201, 168, 106, 0.8);
-        }
-        #msg {
-            margin-top: 15px;
-            font-size: 14px;
-            height: 20px;
-            color: #ff5555; /* 默认红色，失败 */
-        }
-        .success {
-            color: #00ff00 !important;
-        }
+        button:disabled { background: #666; cursor: not-allowed; }
+        button:active { opacity: 0.8; }
+        
+        #msg { text-align: center; margin-top: 15px; font-size: 14px; min-height: 20px; }
+        .success { color: #00ff00; }
+        .error { color: #ff5555; }
     </style>
 </head>
 <body>
 
-    <div class="register-box">
-        <h2>诛仙微端注册</h2>
-        
-        <div class="input-group">
-            <label>账号</label>
-            <input type="text" id="username" placeholder="请输入2-20位字母、数字、下划线" />
-        </div>
-        
-        <div class="input-group">
-            <label>密码</label>
-            <input type="password" id="password" placeholder="请输入2-20位密码" />
+    <div class="box">
+        <!-- 标签页 -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('register')">免费注册</div>
+            <div class="tab" onclick="switchTab('recharge')">后台充值</div>
         </div>
 
-        <button onclick="doRegister()">立即注册</button>
-        <div id="msg"></div>
+        <!-- 注册表单 -->
+        <div id="tab-register" class="content active">
+            <div class="input-group">
+                <label>注册账号</label>
+                <input type="text" id="reg-user" placeholder="请输入2-30位字母或数字">
+            </div>
+            <div class="input-group">
+                <label>注册密码</label>
+                <input type="password" id="reg-pass" placeholder="请输入2-30位密码">
+            </div>
+            <button id="btn-register" onclick="doRegister()">立即注册</button>
+            <div id="msg-register" class="msg"></div>
+        </div>
+
+        <!-- 充值表单 -->
+        <div id="tab-recharge" class="content">
+            <div class="input-group">
+                <label>目标账号</label>
+                <input type="text" id="pay-user" placeholder="输入要充值的玩家账号">
+            </div>
+            <div class="input-group">
+                <label>充值金元宝数量</label>
+                <input type="number" id="pay-amount" placeholder="例如: 10000">
+            </div>
+            <div class="input-group">
+                <label>管理密码</label>
+                <input type="password" id="pay-pwd" placeholder="输入后台管理密码">
+            </div>
+            <button id="btn-recharge" onclick="doRecharge()">确认充值</button>
+            <div id="msg-recharge" class="msg"></div>
+        </div>
     </div>
 
     <script>
-        // 这里填你的云函数访问地址
+        // 【请替换这里】你的云函数公网 URL
         const API_URL = "https://1317456745-h0s8agwd20.ap-shanghai.tencentscf.com";
 
-        async function doRegister() {
-            const user = document.getElementById("username").value.trim();
-            const pass = document.getElementById("password").value.trim();
-            const msg = document.getElementById("msg");
-            const btn = document.querySelector("button");
+        // 切换标签页
+        function switchTab(type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + type).classList.add('active');
+        }
 
-            // 前端校验，和后端规则对齐
-            const reg = /^[0-9a-zA-Z_-]+$/;
-            if (!user || !pass) {
-                msg.innerText = "账号和密码不能为空！";
-                msg.className = "";
-                return;
-            }
-            if (!reg.test(user)) {
-                msg.innerText = "账号只能是字母、数字、下划线！";
-                msg.className = "";
-                return;
-            }
-            if (user.length < 2 || user.length > 20) {
-                msg.innerText = "账号长度必须4~10位！";
-                msg.className = "";
-                return;
-            }
-            if (pass.length < 2 || pass.length > 20) {
-                msg.innerText = "密码长度必须4~10位！";
-                msg.className = "";
-                return;
-            }
-
+        // 统一发送请求方法
+        async function sendRequest(data, btnId, msgId) {
+            const btn = document.getElementById(btnId);
+            const msg = document.getElementById(msgId);
             btn.disabled = true;
-            btn.innerText = "注册中...";
+            const oldText = btn.innerText;
+            btn.innerText = "处理中...";
             msg.innerText = "";
-            msg.className = "";
+            msg.className = "msg";
 
             try {
                 const response = await fetch(API_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ username: user, password: pass })
+                    body: JSON.stringify(data)
                 });
                 const result = await response.json();
-
-                if (result.code === 0) {
-                    msg.innerText = result.msg;
-                    msg.className = "success";
+                
+                // 解析云函数返回
+                let resData;
+                if (result.body) {
+                    resData = typeof result.body === 'string' ? JSON.parse(result.body) : result.body;
                 } else {
-                    msg.innerText = result.msg;
-                    msg.className = "";
+                    resData = result;
                 }
 
+                msg.innerText = resData.msg;
+                if (resData.code === 0) {
+                    msg.className = "msg success";
+                    // 成功后清空密码框
+                    if(data.action === 'register') document.getElementById("reg-pass").value = "";
+                    if(data.action === 'recharge') document.getElementById("pay-pwd").value = "";
+                } else {
+                    msg.className = "msg error";
+                }
             } catch (error) {
-                msg.innerText = "网络错误或接口异常";
-                msg.className = "";
-                console.error(error);
+                msg.innerText = "网络异常，请稍后再试";
+                msg.className = "msg error";
             } finally {
                 btn.disabled = false;
-                btn.innerText = "立即注册";
+                btn.innerText = oldText;
             }
         }
-    </script>
 
+        // 执行注册
+        function doRegister() {
+            const user = document.getElementById("reg-user").value.trim();
+            const pass = document.getElementById("reg-pass").value.trim();
+            if (!user || !pass) {
+                document.getElementById("msg-register").innerText = "账号和密码不能为空";
+                document.getElementById("msg-register").className = "msg error";
+                return;
+            }
+            sendRequest({ action: "register", username: user, password: pass }, "btn-register", "msg-register");
+        }
+
+        // 执行充值
+        function doRecharge() {
+            const user = document.getElementById("pay-user").value.trim();
+            const amount = document.getElementById("pay-amount").value.trim();
+            const pwd = document.getElementById("pay-pwd").value.trim();
+            if (!user || !amount || !pwd) {
+                document.getElementById("msg-recharge").innerText = "请填写完整充值信息";
+                document.getElementById("msg-recharge").className = "msg error";
+                return;
+            }
+            sendRequest({ action: "recharge", username: user, amount: amount, admin_pwd: pwd }, "btn-recharge", "msg-recharge");
+        }
+    </script>
 </body>
 </html>
